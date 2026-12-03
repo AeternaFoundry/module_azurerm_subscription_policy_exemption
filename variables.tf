@@ -36,6 +36,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.subscription_policy_exemptions : (
+        contains(["Mitigated", "Waiver"], v.exemption_category)
+      )
+    ])
+    error_message = "must be one of: Mitigated, Waiver"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.subscription_policy_exemptions : (
         v.display_name == null || (length(v.display_name) >= 1 && length(v.display_name) <= 128)
       )
     ])
@@ -65,6 +73,6 @@ EOT
     ])
     error_message = "must be valid JSON"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
